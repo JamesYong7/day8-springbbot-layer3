@@ -1,5 +1,6 @@
 package com.example.demo;
 
+import com.example.demo.Service.CompanyService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,15 +20,12 @@ public class CompanyControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
+    @Autowired
+    private CompanyService companyService;
+
     @BeforeEach
     void cleanCompanies() throws Exception {
-        String response = mockMvc.perform(get("/companies").contentType(MediaType.APPLICATION_JSON))
-                .andReturn().getResponse().getContentAsString();
-        com.google.gson.Gson gson = new com.google.gson.Gson();
-        com.example.demo.Entity.Company[] companies = gson.fromJson(response, com.example.demo.Entity.Company[].class);
-        for (com.example.demo.Entity.Company c : companies) {
-            mockMvc.perform(delete("/companies/" + c.getId()));
-        }
+        companyService.clear();
     }
 
     @Test
