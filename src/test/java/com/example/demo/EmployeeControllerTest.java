@@ -179,6 +179,41 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.length()").value(5));
     }
 
+    @Test
+    void should_set_status_true_when_create_employee() throws Exception {
+        String requestBody = """
+                        {
+                            "name": "John Smith",
+                            "age": 28,
+                            "gender": "MALE",
+                            "salary": 60000
+                        }
+                """;
+        mockMvc.perform(post("/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").isNumber())
+                .andExpect(jsonPath("$.name").value("John Smith"))
+                .andExpect(jsonPath("$.age").value(28))
+                .andExpect(jsonPath("$.gender").value("MALE"))
+                .andExpect(jsonPath("$.salary").value(60000))
+                .andExpect(jsonPath("$.status").value(true));
+    }
+
+    @Test
+    void should_set_status_false_when_delete_employee() throws Exception {
+        Gson gson = new Gson();
+        String john = gson.toJson(createJohnSmith());
+        mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(john));
+        mockMvc.perform(delete("/employees/1"))
+                .andExpect(status().isNoContent());
+        mockMvc.perform(get("/employees/1")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value(false));
+    }
+
 //    @Test
 //    void should_throw_exception_when_create_employee_with_invalid_age() throws Exception {
 //        String requestBody = """
