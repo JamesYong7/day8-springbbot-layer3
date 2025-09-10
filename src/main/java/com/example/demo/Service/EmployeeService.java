@@ -45,7 +45,11 @@ public class EmployeeService {
     }
 
     public Employee getEmployeeById(@PathVariable int id) {
-        return employeeRepository.getEmployeeById(id);
+        Employee result =  employeeRepository.getEmployeeById(id);
+        if (result == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
+        }
+        return result;
     }
 
     public Employee updateEmployee(@PathVariable int id, @RequestBody Employee updatedEmployee) {

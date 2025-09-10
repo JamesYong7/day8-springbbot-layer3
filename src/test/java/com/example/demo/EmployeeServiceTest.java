@@ -24,7 +24,7 @@ public class EmployeeServiceTest {
     private EmployeeService employeeService;
 
     @Test
-    void should_be_created_when_age_is_between_18_and_65() throws Exception {
+    void should_be_created_when_age_is_between_18_and_65() {
         Employee employee = new Employee("Employee", 20,"Male",30000.0);
         when(employeeRepository.createEmployee(employee)).thenReturn(employee);
         Employee employeeRsult = employeeService.createEmployee(employee);
@@ -32,7 +32,7 @@ public class EmployeeServiceTest {
     }
 
     @Test
-    void should_not_be_created_when_age_is_out_of_18_and_65() throws Exception {
+    void should_not_be_created_when_age_is_out_of_18_and_65() {
         Employee employee = new Employee("Employee", 17,"Male",30000.0);
         assertThrows(IllegalAgeException.class, () -> {
             employeeService.createEmployee(employee);
@@ -40,7 +40,7 @@ public class EmployeeServiceTest {
     }
 
     @Test
-    void should_not_be_created_when_salary_is_lower_than_20000_and_age_is_larger_than_30() throws Exception {
+    void should_not_be_created_when_salary_is_lower_than_20000_and_age_is_larger_than_30() {
         Employee employee = new Employee("Employee", 40, "Male", 1000.0);
         assertThrows(IllegalSalaryException.class, () -> {
             employeeService.createEmployee(employee);
