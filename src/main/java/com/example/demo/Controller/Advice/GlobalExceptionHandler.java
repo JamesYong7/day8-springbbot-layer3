@@ -1,5 +1,8 @@
 package com.example.demo.Controller.Advice;
 
+import com.example.demo.Exception.IllegalAgeException;
+import com.example.demo.Exception.IllegalSalaryException;
+import com.example.demo.Exception.IllegalStatusException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -14,4 +17,21 @@ public class GlobalExceptionHandler {
         return new HttpResponseException(e.getMessage());
     }
 
+    @ExceptionHandler(IllegalSalaryException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public HttpResponseException illegalSalaryException(Exception e){
+        return new HttpResponseException(e.getMessage());
+    }
+
+    @ExceptionHandler(IllegalAgeException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public HttpResponseException illegalArgumentException(Exception e){
+        return new HttpResponseException(e.getMessage());
+    }
+
+    @ExceptionHandler(IllegalStatusException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public HttpResponseException illegalStatusException(Exception e){
+        return new HttpResponseException(e.getMessage());
+    }
 }
