@@ -214,18 +214,93 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.status").value(false));
     }
 
-//    @Test
-//    void should_throw_exception_when_create_employee_with_invalid_age() throws Exception {
-//        String requestBody = """
-//                {
-//                    "name": "Young Employee",
-//                    "age": 17,
-//                    gender": "MALE",
-//                    "salary": 30000
-//                }""";
-//        mockMvc.perform(post("/employees")
-//                        .contentType(MediaType.APPLICATION_JSON)
-//                        .content(requestBody))
-//                .andExpect(status().isBadRequest());
-//    }
+    @Test
+    void should_throw_exception_when_create_employee_with_null_age() throws Exception {
+        String requestBody = """
+                {
+                    "name": "No Age Employee",
+                    "age": null,
+                    "gender": "MALE",
+                    "salary": 60000
+                    }""";
+        mockMvc.perform(post("/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void should_throw_exception_when_create_employee_out_of_age_range() throws Exception {
+        String requestBody = """
+                {
+                    "name": "Old Employee",
+                    "age": 70,
+                    "gender": "MALE",
+                            "salary": 60000
+                }""";
+        mockMvc.perform(post("/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void should_throw_exception_when_create_employee_with_low_salary_when_age_larger_than_39() throws Exception {
+        String requestBody = """
+                {
+                    "name": "Low Salary Employee",
+                    "age": 40,
+                    "gender": "MALE",
+                    "salary": 6000
+                }""";
+        mockMvc.perform(post("/employees")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void should_throw_exception_when_get_non_exist_resource() throws Exception {
+        mockMvc.perform(get("/employees/999")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void should_throw_exception_when_delete_non_exist_resource() throws Exception {
+        mockMvc.perform(delete("/employees/999")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void should_throw_exception_when_update_inactive_employee() throws Exception {
+        Gson gson = new Gson();
+        String john = gson.toJson(createJohnSmith());
+        mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(john));
+        mockMvc.perform(delete("/employees/1"))
+                .andExpect(status().isNoContent());
+        String requestBody = """
+                {
+                    "name": "John Smith",
+                    "age": 29,
+                     "gender": "MALE",
+                    "salary": 6000
+                    }""";
+        mockMvc.perform(put("/employees/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void should_throw_exception_when_delete_inactive_employee() throws Exception {
+        Gson gson = new Gson();
+        String john = gson.toJson(createJohnSmith());
+        mockMvc.perform(post("/employees").contentType(MediaType.APPLICATION_JSON).content(john));
+        mockMvc.perform(delete("/employees/1"))
+                .andExpect(status().isNoContent());
+        mockMvc.perform(delete("/employees/1"))
+                .andExpect(status().isBadRequest());
+    }
 }
