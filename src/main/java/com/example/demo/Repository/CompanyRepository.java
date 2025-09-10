@@ -40,7 +40,7 @@ public class CompanyRepository {
                 return c;
             }
         }
-        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
+        return null;
     }
 
     public Company getCompanyById(@PathVariable int id) {
@@ -49,7 +49,7 @@ public class CompanyRepository {
                 return c;
             }
         }
-        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
+        return null;
     }
 
     public void deleteCompany(@PathVariable int id) {
@@ -62,9 +62,7 @@ public class CompanyRepository {
         }
         if (found != null) {
             companies.remove(found);
-            return;
         }
-        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
     }
 
     public void empty(){

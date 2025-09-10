@@ -34,7 +34,11 @@ public class CompanyService {
     }
 
     public Company getCompanyById(@PathVariable int id) {
-        return companyRepository.getCompanyById(id);
+        Company found = companyRepository.getCompanyById(id);
+        if (found == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Company not found with id: " + id);
+        }
+        return found;
     }
 
     public void deleteCompany(@PathVariable int id) {
