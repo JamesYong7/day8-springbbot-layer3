@@ -12,8 +12,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/employees")
 public class EmployeeController {
-    private final List<Employee> employees = new ArrayList<>();
-
     @Autowired
     private final EmployeeService employeeService;
 
@@ -49,7 +47,4 @@ public class EmployeeController {
         employeeService.deleteEmployee(id);
     }
 
-    public void empty() {
-        employees.clear();
-    }
 }

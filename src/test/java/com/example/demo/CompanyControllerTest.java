@@ -1,7 +1,5 @@
 package com.example.demo;
 
-import com.example.demo.Controller.CompanyController;
-import com.example.demo.Entity.Company;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -86,7 +84,7 @@ public class CompanyControllerTest {
     void should_return_company_when_put_with_id_found() throws Exception {
         String requestBody = """
                 {
-                    \"name\": \"Spring\"
+                    "name": "Spring"
                 }
                 """;
         String response = mockMvc.perform(post("/companies")

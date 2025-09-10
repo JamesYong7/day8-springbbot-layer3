@@ -23,10 +23,6 @@ public class EmployeeControllerTest {
     @Autowired
     private EmployeeService employeeService;
 
-    private static Employee employee(String name, int age, String gender, double salary) {
-        return new Employee(name, age, gender, salary);
-    }
-
     private static Employee createJohnSmith() {
         return new Employee("John Smith", 28, "MALE", 60000.0);
     }

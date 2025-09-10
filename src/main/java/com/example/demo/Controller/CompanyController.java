@@ -13,10 +13,6 @@ import java.util.List;
 public class CompanyController {
     private final List<Company> companies = new ArrayList<>();
 
-    public void empty() {
-        companies.clear();
-    }
-
     @GetMapping
     public List<Company> getCompanies(@RequestParam(required = false) Integer page, @RequestParam(required = false) Integer size) {
         if (page != null && size != null) {
@@ -41,7 +37,6 @@ public class CompanyController {
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public Company updateCompany(@PathVariable int id, @RequestBody Company updatedCompany) {
-        Company found = null;
         for (Company c : companies) {
             if (c.getId().equals(id)) {
                 c.setName(updatedCompany.getName());
