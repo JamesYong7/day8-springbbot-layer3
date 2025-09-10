@@ -6,12 +6,21 @@ public class Employee {
     private Integer age;
     private String gender;
     private Double salary;
+    private Boolean activeStatus;
 
     public Employee(String name, int age, String gender, double salary) {
         this.name = name;
         this.age = age;
         this.gender = gender;
         this.salary = salary;
+    }
+
+    public Employee(String name, int age, String gender, double salary,boolean status) {
+        this.name = name;
+        this.age = age;
+        this.gender = gender;
+        this.salary = salary;
+        this.activeStatus = status;
     }
 
     public Integer getId() {
@@ -43,5 +52,13 @@ public class Employee {
     }
     public void setSalary(double salary) {
         this.salary = salary;
+    }
+
+    public Boolean getStatus() {
+        return activeStatus;
+    }
+
+    public void setStatus(Boolean status) {
+        this.activeStatus = status;
     }
 }

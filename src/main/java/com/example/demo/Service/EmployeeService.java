@@ -41,6 +41,7 @@ public class EmployeeService {
         if (!isValidSalaryWithLargerThen30Age(employee.getAge(), employee.getSalary())) {
             throw new IllegalSalaryException("Salary must be at least 20000 for employees older than 30");
         }
+        employee.setStatus(true);
         return employeeRepository.createEmployee(employee);
     }
 
@@ -65,7 +66,12 @@ public class EmployeeService {
         if (found == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
-        employeeRepository.deleteEmployee(id);
+        if(found.getStatus().equals(false)){
+            throw new IllegalStateException("Employee is already inactive");
+        }
+//        employeeRepository.deleteEmployee(id);
+        found.setStatus(false);
+        employeeRepository.updateEmployee(id, found);
     }
 
     public boolean isInvalidAge(@PathVariable int age) {
