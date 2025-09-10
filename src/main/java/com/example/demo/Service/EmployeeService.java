@@ -3,6 +3,7 @@ package com.example.demo.Service;
 import com.example.demo.Entity.Employee;
 import com.example.demo.Exception.IllegalAgeException;
 import com.example.demo.Exception.IllegalSalaryException;
+import com.example.demo.Exception.IllegalStatusException;
 import com.example.demo.Repository.EmployeeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -67,7 +68,7 @@ public class EmployeeService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
         if(found.getStatus().equals(false)){
-            throw new IllegalStateException("Employee is already inactive");
+            throw new IllegalStatusException("Employee is already inactive");
         }
 //        employeeRepository.deleteEmployee(id);
         found.setStatus(false);
