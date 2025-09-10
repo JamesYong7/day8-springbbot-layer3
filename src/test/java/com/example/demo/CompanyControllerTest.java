@@ -163,4 +163,5 @@ public class CompanyControllerTest {
         mockMvc.perform(request)
                 .andExpect(status().isNotFound());
     }
+
 }
