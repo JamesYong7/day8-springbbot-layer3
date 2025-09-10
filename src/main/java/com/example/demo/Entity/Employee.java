@@ -8,6 +8,9 @@ public class Employee {
     private Double salary;
     private Boolean activeStatus;
 
+    public Employee() {
+    }
+
     public Employee(String name, int age, String gender, double salary) {
         this.name = name;
         this.age = age;

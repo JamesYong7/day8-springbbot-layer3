@@ -3,6 +3,7 @@ package com.example.demo;
 import com.example.demo.Entity.Employee;
 import com.example.demo.Exception.IllegalAgeException;
 import com.example.demo.Exception.IllegalSalaryException;
+import com.example.demo.Exception.IllegalStatusException;
 import com.example.demo.Repository.EmployeeRepository;
 import com.example.demo.Service.EmployeeService;
 import org.junit.jupiter.api.Test;
@@ -62,5 +63,19 @@ public class EmployeeServiceTest {
 
         verify(employeeRepository)
                 .updateEmployee(eq(1), argThat(emp -> emp.getStatus().equals(false)));
+    }
+
+    @Test
+    void should_throw_error_when_delete_inactive_employee(){
+        Employee employee = new Employee("Employee", 20,"Male",30000.0, true);
+        assertTrue(employee.getStatus());
+        when(employeeRepository.getEmployeeById(1)).thenReturn(employee);
+
+        employeeService.deleteEmployee(1);
+
+        verify(employeeRepository)
+                .updateEmployee(eq(1), argThat(emp -> emp.getStatus().equals(false)));
+        lenient().when(employeeRepository.getEmployeeById(1)).thenThrow(new IllegalStatusException("Employee is already inactive"));
+        assertThrows(IllegalStatusException.class, () -> employeeService.deleteEmployee(1));
     }
 }

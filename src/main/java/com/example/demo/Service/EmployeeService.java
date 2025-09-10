@@ -59,6 +59,9 @@ public class EmployeeService {
         if (found == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
+        if(found.getStatus().equals(false)){
+            throw new IllegalStatusException("Employee is already inactive");
+        }
         return employeeRepository.updateEmployee(id, updatedEmployee);
     }
 
@@ -67,10 +70,10 @@ public class EmployeeService {
         if (found == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
+//        employeeRepository.deleteEmployee(id);
         if(found.getStatus().equals(false)){
             throw new IllegalStatusException("Employee is already inactive");
         }
-//        employeeRepository.deleteEmployee(id);
         found.setStatus(false);
         employeeRepository.updateEmployee(id, found);
     }
