@@ -1,5 +1,7 @@
 package com.example.demo;
 
+import com.example.demo.Entity.Employee;
+import com.example.demo.Service.EmployeeService;
 import com.google.gson.Gson;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,6 +20,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class EmployeeControllerTest {
     @Autowired
     private MockMvc mockMvc;
+    @Autowired
+    private EmployeeService employeeService;
 
     private static Employee employee(String name, int age, String gender, double salary) {
         Employee e = new Employee(name, age, gender, salary);
@@ -33,14 +37,9 @@ public class EmployeeControllerTest {
     }
 
     @BeforeEach
-    void cleanEmployees() throws Exception {
-        String response = mockMvc.perform(get("/employees").contentType(MediaType.APPLICATION_JSON))
-                .andReturn().getResponse().getContentAsString();
-        Gson gson = new Gson();
-        Employee[] employees = gson.fromJson(response, Employee[].class);
-        for (Employee e : employees) {
-            mockMvc.perform(delete("/employees/" + e.getId()));
-        }
+    void cleanEmployees() {
+        employeeService.clear();
+
     }
 
     @Test

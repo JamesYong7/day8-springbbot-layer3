@@ -1,7 +1,11 @@
-package com.example.demo;
+package com.example.demo.Repository;
 
+import com.example.demo.Entity.Employee;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.stereotype.Repository;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
@@ -9,12 +13,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
 
-@RestController
-@RequestMapping("/employees")
-public class EmployeeController {
+@Repository
+public class EmployeeRepository {
     private final List<Employee> employees = new ArrayList<>();
 
-    @GetMapping
     public List<Employee> getEmployees(@RequestParam(required = false) String gender, @RequestParam(required = false) Integer page, @RequestParam(required = false) Integer size) {
         Stream<Employee> stream = employees.stream();
         if (gender != null) {
@@ -26,7 +28,12 @@ public class EmployeeController {
         return stream.toList();
     }
 
-    @GetMapping("/{id}")
+    public Employee createEmployee(@RequestBody Employee employee) {
+        employee.setId(employees.size() + 1);
+        employees.add(employee);
+        return employee;
+    }
+
     public Employee getEmployeeById(@PathVariable int id) {
         return employees.stream()
                 .filter(employee -> employee.getId() == id)
@@ -34,16 +41,6 @@ public class EmployeeController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id));
     }
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Employee createEmployee(@RequestBody Employee employee) {
-        employee.setId(employees.size() + 1);
-        employees.add(employee);
-        return employee;
-    }
-
-    @PutMapping("/{id}")
-    @ResponseStatus(HttpStatus.OK)
     public Employee updateEmployee(@PathVariable int id, @RequestBody Employee updatedEmployee) {
         Employee found = null;
         for (Employee e : employees) {
@@ -62,8 +59,6 @@ public class EmployeeController {
         return found;
     }
 
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteEmployee(@PathVariable int id) {
         Employee found = null;
         for (Employee e : employees) {
