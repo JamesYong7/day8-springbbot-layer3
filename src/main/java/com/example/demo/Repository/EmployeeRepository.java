@@ -38,7 +38,7 @@ public class EmployeeRepository {
         return employees.stream()
                 .filter(employee -> employee.getId() == id)
                 .findFirst()
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id));
+                .orElse(null);
     }
 
     public Employee updateEmployee(@PathVariable int id, @RequestBody Employee updatedEmployee) {
