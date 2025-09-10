@@ -24,7 +24,7 @@ public class CompanyControllerTest {
     private CompanyService companyService;
 
     @BeforeEach
-    void cleanCompanies() throws Exception {
+    void cleanCompanies() {
         companyService.clear();
     }
 
