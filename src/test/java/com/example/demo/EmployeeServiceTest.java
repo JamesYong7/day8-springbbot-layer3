@@ -34,18 +34,14 @@ public class EmployeeServiceTest {
     void should_not_be_created_when_age_is_out_of_18_and_65() {
         Employee employee = new Employee("Employee", 17,"Male",30000.0);
         lenient().when(employeeRepository.createEmployee(employee)).thenThrow(new IllegalAgeException("Age must be between 18 and 65"));
-        assertThrows(IllegalAgeException.class, () -> {
-            employeeService.createEmployee(employee);
-        });
+        assertThrows(IllegalAgeException.class, () -> employeeService.createEmployee(employee));
     }
 
     @Test
     void should_not_be_created_when_salary_is_lower_than_20000_and_age_is_larger_than_30() {
         Employee employee = new Employee("Employee", 40, "Male", 1000.0);
         lenient().when(employeeRepository.createEmployee(employee)).thenThrow(new IllegalAgeException("Salary must be at least 20000 for employees older than 30"));
-        assertThrows(IllegalSalaryException.class, () -> {
-            employeeService.createEmployee(employee);
-        });
+        assertThrows(IllegalSalaryException.class, () -> employeeService.createEmployee(employee));
     }
 
     @Test
