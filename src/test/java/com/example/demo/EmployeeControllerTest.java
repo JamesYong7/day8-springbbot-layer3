@@ -24,8 +24,7 @@ public class EmployeeControllerTest {
     private EmployeeService employeeService;
 
     private static Employee employee(String name, int age, String gender, double salary) {
-        Employee e = new Employee(name, age, gender, salary);
-        return e;
+        return new Employee(name, age, gender, salary);
     }
 
     private static Employee createJohnSmith() {

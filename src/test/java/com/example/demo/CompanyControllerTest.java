@@ -21,12 +21,15 @@ public class CompanyControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @Autowired
-    private CompanyController companyController;
-
     @BeforeEach
-    void cleanCompanies() {
-        companyController.empty();
+    void cleanCompanies() throws Exception {
+        String response = mockMvc.perform(get("/companies").contentType(MediaType.APPLICATION_JSON))
+                .andReturn().getResponse().getContentAsString();
+        com.google.gson.Gson gson = new com.google.gson.Gson();
+        com.example.demo.Entity.Company[] companies = gson.fromJson(response, com.example.demo.Entity.Company[].class);
+        for (com.example.demo.Entity.Company c : companies) {
+            mockMvc.perform(delete("/companies/" + c.getId()));
+        }
     }
 
     @Test
@@ -36,11 +39,9 @@ public class CompanyControllerTest {
                     "name": "Spring"
                 }
                 """;
-        MockHttpServletRequestBuilder request = post("/companies")
+        mockMvc.perform(post("/companies")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(requestBody);
-
-        mockMvc.perform(request)
+                .content(requestBody))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.name").value("Spring"));
@@ -48,24 +49,34 @@ public class CompanyControllerTest {
 
     @Test
     void should_return_all_companies_when_no_param() throws Exception {
-        Company spring = new Company();
-        spring.setName("Spring");
-        companyController.createCompany(spring);
-
+        String requestBody = """
+                {
+                    "name": "Spring"
+                }
+                """;
+        mockMvc.perform(post("/companies")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody));
         mockMvc.perform(get("/companies").contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(1));
+                .andExpect(jsonPath("$.length()" ).value(1));
     }
 
     @Test
     void should_return_company_when_get_id_found() throws Exception {
-        Company spring = new Company();
-        spring.setName("Spring");
-        Company company = companyController.createCompany(spring);
-
-        MockHttpServletRequestBuilder request = get("/companies/" + company.getId())
-                .contentType(MediaType.APPLICATION_JSON);
-        mockMvc.perform(request)
+        String requestBody = """
+                {
+                    "name": "Spring"
+                }
+                """;
+        String response = mockMvc.perform(post("/companies")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody))
+                .andReturn().getResponse().getContentAsString();
+        com.google.gson.Gson gson = new com.google.gson.Gson();
+        com.example.demo.Entity.Company company = gson.fromJson(response, com.example.demo.Entity.Company.class);
+        mockMvc.perform(get("/companies/" + company.getId())
+                .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(company.getId()))
                 .andExpect(jsonPath("$.name").value(company.getName()));
@@ -73,19 +84,25 @@ public class CompanyControllerTest {
 
     @Test
     void should_return_company_when_put_with_id_found() throws Exception {
-        Company spring = new Company();
-        spring.setName("Spring");
-        Company company = companyController.createCompany(spring);
         String requestBody = """
+                {
+                    \"name\": \"Spring\"
+                }
+                """;
+        String response = mockMvc.perform(post("/companies")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody))
+                .andReturn().getResponse().getContentAsString();
+        com.google.gson.Gson gson = new com.google.gson.Gson();
+        com.example.demo.Entity.Company company = gson.fromJson(response, com.example.demo.Entity.Company.class);
+        String updateBody = """
                 {
                     "name": "Spring2"
                 }
                 """;
-        MockHttpServletRequestBuilder request = put("/companies/" + company.getId())
+        mockMvc.perform(put("/companies/" + company.getId())
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(requestBody);
-
-        mockMvc.perform(request)
+                .content(updateBody))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(company.getId()))
                 .andExpect(jsonPath("$.name").value("Spring2"));
@@ -93,31 +110,36 @@ public class CompanyControllerTest {
 
     @Test
     void should_return_no_content_when_delete_id_found() throws Exception {
-        Company spring = new Company();
-        spring.setName("Spring");
-        Company company = companyController.createCompany(spring);
-
-        MockHttpServletRequestBuilder request = delete("/companies/" + company.getId())
-                .contentType(MediaType.APPLICATION_JSON);
-
-        mockMvc.perform(request)
+        String requestBody = """
+                {
+                    "name": "Spring"
+                }
+                """;
+        String response = mockMvc.perform(post("/companies")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody))
+                .andReturn().getResponse().getContentAsString();
+        com.google.gson.Gson gson = new com.google.gson.Gson();
+        com.example.demo.Entity.Company company = gson.fromJson(response, com.example.demo.Entity.Company.class);
+        mockMvc.perform(delete("/companies/" + company.getId())
+                .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNoContent());
     }
 
     @Test
     void should_return_truncated_companies_when_page_size_is_limit() throws Exception {
-        Company spring = new Company();
-        spring.setName("Spring");
-        companyController.createCompany(spring);
-        companyController.createCompany(spring);
-        companyController.createCompany(spring);
-        companyController.createCompany(spring);
-        companyController.createCompany(spring);
-        companyController.createCompany(spring);
-        MockHttpServletRequestBuilder request = get("/companies?page=1&size=5")
-                .contentType(MediaType.APPLICATION_JSON);
-
-        mockMvc.perform(request)
+        String requestBody = """
+                {
+                    "name": "Spring"
+                }
+                """;
+        for (int i = 0; i < 6; i++) {
+            mockMvc.perform(post("/companies")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(requestBody));
+        }
+        mockMvc.perform(get("/companies?page=1&size=5")
+                .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(5));
     }
