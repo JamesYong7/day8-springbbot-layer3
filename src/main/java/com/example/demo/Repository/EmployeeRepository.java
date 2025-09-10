@@ -49,9 +49,6 @@ public class EmployeeRepository {
                 break;
             }
         }
-        if (found == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
-        }
         found.setName(updatedEmployee.getName());
         found.setAge(updatedEmployee.getAge());
         found.setGender(updatedEmployee.getGender());
@@ -66,9 +63,6 @@ public class EmployeeRepository {
                 found = e;
                 break;
             }
-        }
-        if (found == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found with id: " + id);
         }
         employees.remove(found);
     }
