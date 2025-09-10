@@ -2,6 +2,7 @@ package com.example.demo.Service;
 
 import com.example.demo.Entity.Employee;
 import com.example.demo.Exception.IllegalAgeException;
+import com.example.demo.Exception.IllegalSalaryException;
 import com.example.demo.Repository.EmployeeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -33,6 +34,13 @@ public class EmployeeService {
         if (isInvalidAge(employee.getAge())) {
             throw new IllegalAgeException("Age must be between 18 and 65");
         }
+        if(employee.getSalary() == null){
+            throw new IllegalSalaryException("Salary must not be null");
+
+        }
+        if (!isValidSalaryWithLargerThen30Age(employee.getAge(), employee.getSalary())) {
+            throw new IllegalSalaryException("Salary must be at least 20000 for employees older than 30");
+        }
         return employeeRepository.createEmployee(employee);
     }
 
@@ -58,6 +66,11 @@ public class EmployeeService {
 
     public boolean isInvalidAge(@PathVariable int age) {
         return age < 18 || age > 65;
+    }
+
+    public boolean isValidSalaryWithLargerThen30Age(@PathVariable int age, @PathVariable double salary) {
+        return age <= 30 || !(salary < 20000);
+
     }
 
     public void clear(){
