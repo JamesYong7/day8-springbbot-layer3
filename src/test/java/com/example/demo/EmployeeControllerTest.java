@@ -178,4 +178,19 @@ public class EmployeeControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(5));
     }
+
+//    @Test
+//    void should_throw_exception_when_create_employee_with_invalid_age() throws Exception {
+//        String requestBody = """
+//                {
+//                    "name": "Young Employee",
+//                    "age": 17,
+//                    gender": "MALE",
+//                    "salary": 30000
+//                }""";
+//        mockMvc.perform(post("/employees")
+//                        .contentType(MediaType.APPLICATION_JSON)
+//                        .content(requestBody))
+//                .andExpect(status().isBadRequest());
+//    }
 }
