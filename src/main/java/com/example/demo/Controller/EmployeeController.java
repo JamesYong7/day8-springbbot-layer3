@@ -6,6 +6,7 @@ import com.example.demo.Service.mapper.EmployeeMapper;
 import com.example.demo.Entity.Employee;
 import com.example.demo.Service.EmployeeService;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -33,7 +34,7 @@ public class EmployeeController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public EmployeeResponse createEmployee(@RequestBody EmployeeRequest employee) {
+    public EmployeeResponse createEmployee(@RequestBody @Validated EmployeeRequest employee) {
         return employeeMapper.toResponse(employeeService.createEmployee(employeeMapper.toEntity(employee)));
     }
 

@@ -5,17 +5,8 @@ import com.example.demo.Entity.Employee;
 import java.util.List;
 
 public class CompanyRequest {
-    private Integer id;
     private String name;
     private List<Employee> employees;
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
 
     public String getName() {
         return name;

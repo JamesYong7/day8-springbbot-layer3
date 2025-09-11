@@ -22,9 +22,9 @@ public class CompanyMapper {
                 .toList();
     }
 
-    public Company toEntity(CompanyRequest response) {
+    public Company toEntity(CompanyRequest request) {
         Company company = new Company();
-        BeanUtils.copyProperties(response, company);
+        BeanUtils.copyProperties(request, company);
         return company;
     }
 

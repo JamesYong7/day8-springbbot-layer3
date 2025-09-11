@@ -7,7 +7,7 @@ import java.util.List;
 public class CompanyResponse {
     private Integer id;
     private String name;
-    private List<Employee> employees;
+    private List<EmployeeResponse> employees;
 
     public Integer getId() {
         return id;
@@ -25,11 +25,11 @@ public class CompanyResponse {
         this.name = name;
     }
 
-    public List<Employee> getEmployees() {
+    public List<EmployeeResponse> getEmployees() {
         return employees;
     }
 
-    public void setEmployees(List<Employee> employees) {
+    public void setEmployees(List<EmployeeResponse> employees) {
         this.employees = employees;
     }
 }

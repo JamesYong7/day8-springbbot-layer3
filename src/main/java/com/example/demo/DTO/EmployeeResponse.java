@@ -33,19 +33,10 @@ public class EmployeeResponse {
         this.gender = gender;
     }
 
-    public Double getSalary() {
-        return salary;
-    }
-
-    public void setSalary(Double salary) {
-        this.salary = salary;
-    }
-
     private Integer id;
     private String name;
     private Integer age;
     private String gender;
-    private Double salary;
 
     public EmployeeResponse(){
 
