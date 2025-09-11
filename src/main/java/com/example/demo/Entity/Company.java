@@ -1,7 +1,14 @@
 package com.example.demo.Entity;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table
 public class Company {
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
     private Integer id;
+    @Column
     private String name;
     public Integer getId() {
         return id;
