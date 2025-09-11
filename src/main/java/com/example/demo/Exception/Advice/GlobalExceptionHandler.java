@@ -1,4 +1,4 @@
-package com.example.demo.Controller.Advice;
+package com.example.demo.Exception.Advice;
 
 import com.example.demo.Exception.IllegalAgeException;
 import com.example.demo.Exception.IllegalSalaryException;

@@ -1,4 +1,4 @@
-package com.example.demo.Controller.Advice;
+package com.example.demo.Exception.Advice;
 
 public record HttpResponseException(String message) {
 }

@@ -1,11 +1,22 @@
 package com.example.demo.Entity;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table
 public class Employee {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    @Column
     private String name;
+    @Column
     private Integer age;
+    @Column
     private String gender;
+    @Column
     private Double salary;
+    @Column
     private Boolean activeStatus;
 
     public Employee() {

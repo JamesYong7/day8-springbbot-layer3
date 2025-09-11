@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -22,6 +23,8 @@ public class EmployeeControllerTest {
     private MockMvc mockMvc;
     @Autowired
     private EmployeeService employeeService;
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
     private static Employee createJohnSmith() {
         return new Employee("John Smith", 28, "MALE", 60000.0);
@@ -33,8 +36,8 @@ public class EmployeeControllerTest {
 
     @BeforeEach
     void cleanEmployees() {
-        employeeService.clear();
-
+        jdbcTemplate.execute("TRUNCATE TABLE employee");
+        jdbcTemplate.execute("ALTER TABLE employee AUTO_INCREMENT = 1");
     }
 
     @Test
