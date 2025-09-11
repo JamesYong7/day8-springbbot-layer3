@@ -1,7 +1,10 @@
 package com.example.demo.Controller;
 
+import com.example.demo.DTO.CompanyRequest;
+import com.example.demo.DTO.CompanyResponse;
 import com.example.demo.Entity.Company;
 import com.example.demo.Service.CompanyService;
+import com.example.demo.Service.mapper.CompanyMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,9 +15,11 @@ import java.util.List;
 public class CompanyController {
 
     private final CompanyService companyService;
+    private final CompanyMapper companyMapper;
 
-    public CompanyController(CompanyService companyService) {
+    public CompanyController(CompanyService companyService, CompanyMapper companyMapper) {
         this.companyService = companyService;
+        this.companyMapper = companyMapper;
     }
 
     @GetMapping
@@ -24,20 +29,20 @@ public class CompanyController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Company createCompany(@RequestBody Company company) {
-        return companyService.createCompany(company);
+    public CompanyResponse createCompany(@RequestBody CompanyRequest company) {
+        return companyMapper.toResponse(companyService.createCompany(companyMapper.toEntity(company)));
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public Company updateCompany(@PathVariable int id, @RequestBody Company updatedCompany) {
-        return companyService.updateCompany(id, updatedCompany);
+    public CompanyResponse updateCompany(@PathVariable int id, @RequestBody CompanyRequest updatedCompany) {
+        return companyMapper.toResponse(companyService.updateCompany(id, companyMapper.toEntity(updatedCompany)));
     }
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public Company getCompanyById(@PathVariable int id) {
-        return companyService.getCompanyById(id);
+    public CompanyResponse getCompanyById(@PathVariable int id) {
+        return companyMapper.toResponse(companyService.getCompanyById(id));
     }
 
     @DeleteMapping("/{id}")
