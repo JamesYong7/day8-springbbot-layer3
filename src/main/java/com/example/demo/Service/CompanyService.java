@@ -61,8 +61,4 @@ public class CompanyService {
         companyRepository.deleteById(id);
     }
 
-    public void clear(){
-        companyRepository.deleteAll();
-    }
-
 }

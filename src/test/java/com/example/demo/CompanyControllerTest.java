@@ -21,8 +21,6 @@ public class CompanyControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @Autowired
-    private CompanyService companyService;
 
     @Autowired
     private JdbcTemplate jdbcTemplate;

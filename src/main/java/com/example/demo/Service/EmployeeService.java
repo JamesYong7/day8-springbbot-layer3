@@ -103,8 +103,4 @@ public class EmployeeService {
         return age <= 30 || !(salary < 20000);
 
     }
-
-    public void clear(){
-        employeeRepository.deleteAll();
-    }
 }

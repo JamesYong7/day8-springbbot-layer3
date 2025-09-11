@@ -22,8 +22,6 @@ public class EmployeeControllerTest {
     @Autowired
     private MockMvc mockMvc;
     @Autowired
-    private EmployeeService employeeService;
-    @Autowired
     private JdbcTemplate jdbcTemplate;
 
     private static Employee createJohnSmith() {

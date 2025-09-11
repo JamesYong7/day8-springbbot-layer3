@@ -4,7 +4,6 @@ import com.example.demo.Entity.Employee;
 import com.example.demo.Exception.IllegalAgeException;
 import com.example.demo.Exception.IllegalSalaryException;
 import com.example.demo.Exception.IllegalStatusException;
-import com.example.demo.Repository.EmployeeRepository;
 import com.example.demo.Repository.IEmploymentRepository;
 import com.example.demo.Service.EmployeeService;
 import org.junit.jupiter.api.Test;
