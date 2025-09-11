@@ -37,9 +37,18 @@ public class EmployeeResponse {
     private String name;
     private Integer age;
     private String gender;
+    private Boolean status;
 
     public EmployeeResponse(){
 
+    }
+
+    public Boolean getStatus() {
+        return status;
+    }
+
+    public void setStatus(Boolean status) {
+        this.status = status;
     }
 }
 
