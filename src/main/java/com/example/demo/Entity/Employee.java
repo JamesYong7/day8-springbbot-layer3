@@ -18,6 +18,8 @@ public class Employee {
     private Double salary;
     @Column
     private Boolean activeStatus;
+    @Column(name = "company_id")
+    private Integer companyId;
 
     public Employee() {
     }
@@ -52,13 +54,13 @@ public class Employee {
     public Double getSalary() {
         return salary;
     }
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
     public void setName(String name) {
         this.name = name;
     }
-    public void setAge(int age) {
+    public void setAge(Integer age) {
         this.age = age;
     }
     public void setGender(String gender) {
@@ -74,5 +76,13 @@ public class Employee {
 
     public void setStatus(Boolean status) {
         this.activeStatus = status;
+    }
+
+    public Integer getCompanyId() {
+        return companyId;
+    }
+
+    public void setCompanyId(Integer companyId) {
+        this.companyId = companyId;
     }
 }

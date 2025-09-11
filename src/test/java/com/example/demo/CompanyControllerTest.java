@@ -26,7 +26,8 @@ public class CompanyControllerTest {
 
     @BeforeEach
     void cleanCompanies() {
-        jdbcTemplate.execute("TRUNCATE TABLE COMPANY");
+        jdbcTemplate.execute("DELETE FROM EMPLOYEE");
+        jdbcTemplate.execute("DELETE FROM COMPANY");
         jdbcTemplate.execute("ALTER TABLE COMPANY AUTO_INCREMENT = 1");
     }
 
