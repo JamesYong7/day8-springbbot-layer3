@@ -9,7 +9,10 @@ spring:
         username: root
         password: "Dyc1285604528/"
     jpa:
-        database-platform: org.hibernate.dialect.MySQL8Dialect
-        show-sql: true
-        hibernate:
-            ddl-auto: update
+         database-platform: org.hibernate.dialect.MySQL8Dialect
+         show-sql: true
+         hibernate:
+             ddl-auto: validate
+         flyway:
+             baseline-on-migrate: true
+             locations: classpath:db/migration
